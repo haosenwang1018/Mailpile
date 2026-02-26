@@ -571,7 +571,7 @@ class Command(object):
                     self.session.ui.mark(_('Using pre-cached result object %s') % cid)
                     self._finishing(True, just_cleanup=True)
                     return rv
-                except:
+                except Exception:
                     pass
 
             def command(self, *args, **kwargs):
@@ -587,7 +587,7 @@ class Command(object):
             self.status = 'success'
             self._finishing(True, just_cleanup=True)
             raise
-        except:
+        except Exception:
             self._ignore_exception()
             self._error(self.FAILURE % {'name': self.name,
                                         'args': ' '.join(self.args)})
@@ -603,7 +603,7 @@ class Command(object):
                         rv = self._run_sync(True, *args, **kwargs).as_dict()
                         self.event.private_data.update(rv)
                         self._update_finished_event()
-                except:
+                except Exception:
                     traceback.print_exc()
 
             self._starting()

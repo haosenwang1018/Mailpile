@@ -233,7 +233,7 @@ def lookup_crypto_keys(session, address,
             ungotten[:] = wanted
         except KeyboardInterrupt:
             raise
-        except:
+        except Exception:
             if config and config.sys.debug:
                 traceback.print_exc()
             results = {}

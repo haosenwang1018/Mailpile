@@ -123,7 +123,7 @@ class Rescan(Command):
                 except KeyboardInterrupt:
                     self._progress('Interrupted')
                     raise
-                except:
+                except Exception:
                     self._ignore_exception()
                     session.ui.warning(_('Failed to reindex: %s'
                                          ) % e.msg_mid())
@@ -453,7 +453,7 @@ class BrowseOrLaunch(Command):
             MakePopenUnsafe()
             webbrowser.open(http_url)
             return http_url
-        except:
+        except Exception:
             pass
         finally:
             MakePopenSafe()
@@ -544,7 +544,7 @@ class Cleanup(Command):
         while self.TASKS:
             try:
                 self.TASKS.pop(0)()
-            except:
+            except Exception:
                 traceback.print_exc()
                 pass
         return self._success(_('Performed shutdown tasks'))
@@ -926,7 +926,7 @@ class GpgCommand(Command):
                     rv = sp.wait()
                 from mailpile.plugins.vcard_gnupg import PGPKeysImportAsVCards
                 PGPKeysImportAsVCards(self.session).run()
-            except:
+            except Exception:
                 self.session.ui.unblock()
 
         return self._success(_("That was fun!") + ' ' +

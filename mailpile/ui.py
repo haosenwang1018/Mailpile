@@ -157,7 +157,7 @@ class ANSIColors(NoColors):
                                        struct.pack('HHHH', 0, 0, 0, 0))
             h, w, hp, wp = struct.unpack('HHHH', fcntl_result)
             self.max_width = (w-1)
-        except:
+        except Exception:
             self.max_width = 79
 
 

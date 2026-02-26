@@ -13,7 +13,7 @@ def checkSearch(query, expected_count=1):
             try:
                 assert_equal(results.result['stats']['count'], expected_count)
                 assert_less(float(results.as_dict()["elapsed"]), 0.2)
-            except:
+            except Exception:
                 print('BAD RESULT:\n%s' % results.as_text())
                 raise
     TestSearch.description = "Searching for %s" % str(query)

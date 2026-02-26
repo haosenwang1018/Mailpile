@@ -217,7 +217,7 @@ class PluginManager(object):
                     self._import('.'.join([full_name, subname]), path)
             except KeyboardInterrupt:
                 raise
-            except:
+            except Exception:
                 traceback.print_exc(file=sys.stderr)
                 print('FIXME: Loading %s failed, tell user!' % full_name)
                 if full_name in sys.modules:
@@ -256,7 +256,7 @@ class PluginManager(object):
                                                      'lifecycle', 'shutdown'):
                         method = self._get_method(package, method_name)
                         method(self.config)
-            except:
+            except Exception:
                 # ignore exceptions here as mailpile is going to shut down
                 traceback.print_exc(file=sys.stderr)
 

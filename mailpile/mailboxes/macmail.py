@@ -69,7 +69,7 @@ class MacMaildir(mailbox.Mailbox):
         safe_remove(os.path.join(self._mailroot, self._lookup(key)))
         try:
             del self._toc[key]
-        except:
+        except Exception:
             pass
 
     def discard(self, key):

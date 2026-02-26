@@ -111,7 +111,7 @@ def extract_text_from_html(html, url_callback=None):
                 (imgs and '\n\nImages:\n' or '') + '\n'.join(imgs))
 
         return re.sub(RE_EXCESS_WHITESPACE, '\n\n', text).strip()
-    except:
+    except Exception:
         import traceback
         traceback.print_exc()
         return html

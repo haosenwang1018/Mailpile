@@ -394,7 +394,7 @@ class VCardAddLines(VCardCommand):
                 }))
         except KeyboardInterrupt:
             raise
-        except:
+        except Exception:
             config.vcards.index_vcard(vcard)
             self._ignore_exception()
             return self._error(_('Error adding lines to %s') % handle)
@@ -471,7 +471,7 @@ class VCardRemoveLines(VCardCommand):
                 }))
         except KeyboardInterrupt:
             raise
-        except:
+        except Exception:
             config.vcards.index_vcard(vcard)
             self._ignore_exception()
             return self._error(_('Error removing lines from %s') % handle)

@@ -698,7 +698,7 @@ class MasterBroker(BaseConnectionBroker):
                 # These are internal; we assume they're already logged
                 # for debugging but don't bother the user with them.
                 pass
-            except:
+            except Exception:
                 et, v, t = sys.exc_info()
         if et is not None:
             context.error = '%s' % v

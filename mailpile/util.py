@@ -31,12 +31,12 @@ from mailpile.safe_popen import Popen, PIPE
 
 try:
     import imgsize
-except:
+except Exception:
     imgsize = None
 
 try:
     from PIL import Image, ExifTags
-except:
+except Exception:
     Image = None
 
 
@@ -815,7 +815,7 @@ def get_free_disk_bytes(dirname):
 def json_helper(obj):
     try:
         return unicode(obj)
-    except:
+    except Exception:
         return "COMPLEXBLOB"
 
 class GpgWriter(object):
@@ -1035,7 +1035,7 @@ def thumbnail(fileobj, output_fd, height=None, width=None):
     # Keep the format (png, jpg) of the source image
     try:
         image.save(output_fd, format=fmt, quality=90, optimize=1)
-    except:
+    except Exception:
         image.save(output_fd, format=fmt, quality=90)
 
     return image
@@ -1144,7 +1144,7 @@ def RunTimed(timeout, func, *args, **kwargs):
     def work():
         try:
             result.append(func(*args, **kwargs))
-        except:
+        except Exception:
             et, ev, etb = sys.exc_info()
             exception.append((et, ev, etb))
     RunTimedThread(func.__name__, work, unique=unique).run_timed(timeout)

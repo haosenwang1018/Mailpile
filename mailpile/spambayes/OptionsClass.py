@@ -212,7 +212,7 @@ class Option(object):
             return ('',)
         try:
             r = re.compile(self.allowed_values)
-        except:
+        except Exception:
             print(self.allowed_values, file=sys.stderr)
             raise
         s = str(value)

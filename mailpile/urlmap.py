@@ -695,7 +695,7 @@ class HelpUrlMap(Command):
             try:
                 from markdown import markdown
                 html = markdown(str(self.result['urlmap']))
-            except:
+            except Exception:
                 import traceback
                 print(traceback.format_exc())
                 html = '<pre>%s</pre>' % escape_html(self.result['urlmap'])

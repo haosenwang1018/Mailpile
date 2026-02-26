@@ -65,7 +65,7 @@ class VObject:
         val = self.find_one_part_value(key)
         try:
             return datetime(*time.strptime(val, "%Y%m%dT%H%M%SZ")[:6])
-        except:
+        except Exception:
             return datetime(*time.strptime(val, "%Y%m%dT%H%M%S")[:6])
 
     def to_raw_json(self):

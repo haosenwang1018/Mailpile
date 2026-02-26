@@ -491,7 +491,7 @@ class ConfigManager(ConfigDict):
                 self._delete_old_master_keys(keyfile)
 
                 return True
-            except:
+            except Exception:
                 if (want_renamed_keyfile and
                         os.path.exists(want_renamed_keyfile)):
                     os.rename(want_renamed_keyfile, keyfile)
@@ -900,7 +900,7 @@ class ConfigManager(ConfigDict):
             raise
         except IOError:
             mbox = None
-        except:
+        except Exception:
             if self.sys.debug:
                 traceback.print_exc()
             mbox = None
@@ -1184,7 +1184,7 @@ class ConfigManager(ConfigDict):
             self.index_loading = None
             try:
                 self.index_check.release()
-            except:
+            except Exception:
                 pass
             return self.index
 
@@ -1453,7 +1453,7 @@ class ConfigManager(ConfigDict):
     def stop_workers(config):
         try:
             self.index_check.release()
-        except:
+        except Exception:
             pass
 
         with config._lock:

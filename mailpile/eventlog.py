@@ -66,7 +66,7 @@ class Event(object):
     def Parse(cls, json_string):
         try:
             return cls(*json.loads(json_string))
-        except:
+        except Exception:
             return cls()
 
     def __init__(self,

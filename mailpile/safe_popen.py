@@ -210,7 +210,7 @@ class Safe_Popen(Unsafe_Popen):
                                   universal_newlines=universal_newlines,
                                   startupinfo=startupinfo,
                                   creationflags=creationflags)
-        except:
+        except Exception:
             self._SAFE_POPEN_unlock()
             raise
 

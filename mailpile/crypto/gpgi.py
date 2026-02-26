@@ -454,7 +454,7 @@ class StreamReader(Thread):
                     callback(buf)
                     if buf == "":
                         break
-        except:
+        except Exception:
             traceback.print_exc()
         finally:
             self.state = 'done'
@@ -488,7 +488,7 @@ class StreamWriter(Thread):
                 fd.write(line)
                 total -= len(line)
             output.close()
-        except:
+        except Exception:
             if not self.partial_write_ok:
                 print('%s: %s bytes left' % (self, total))
                 traceback.print_exc()
@@ -1723,7 +1723,7 @@ class GnuPGExpectScript(threading.Thread):
             gpg.event.running_gpg(_(self.DESCRIPTION) % self.variables)
             gpg.chat(self.gpg_args(), self.run_script, self.main_script)
             self.set_state(self.FINISHED)
-        except:
+        except Exception:
             import traceback
             traceback.print_exc()
         finally:

@@ -201,14 +201,14 @@ class IOFilter(threading.Thread):
         except tuple(okay):
             self.info += ', okay'
             pass
-        except:
+        except Exception:
             self.info += ', failed'
             self.exc_info = sys.exc_info()
             traceback.print_exc()
             if self.error_callback:
                 try:
                     self.error_callback()
-                except:
+                except Exception:
                     pass
         finally:
             fd, self.my_pipe_fd = self.my_pipe_fd, None
@@ -272,7 +272,7 @@ class IOCoprocess(object):
         if command:
             try:
                 self._proc, self._fd = self._popen(command, fd, long_running)
-            except:
+            except Exception:
                 print('Popen(%s, %s, %s)' % (command, fd, long_running))
                 traceback.print_exc()
                 print()
@@ -390,7 +390,7 @@ class ChecksummingStreamer(OutputCoprocess):
             OutputCoprocess.__init__(self, self._mk_command(), self.fd,
                                      name=self.name,
                                      long_running=long_running)
-        except:
+        except Exception:
             try:
                 self.fd.close()
                 if self.outer_sha is not None:
@@ -754,7 +754,7 @@ class DecryptingStreamer(InputCoprocess):
             self.startup_lock.acquire()
             InputCoprocess.__init__(self, self._mk_command(), self.read_fd,
                                     name=name, long_running=long_running)
-        except:
+        except Exception:
             try:
                 self.data_filter.join(aborting=True)
                 self.data_filter.close()
@@ -1206,7 +1206,7 @@ U2FsdGVkX19U8G7SKp8QygUusdHZThlrLcI04+jZ9U5kwfsw7bJJ2721dwgIpCUh
                         _assert(ds.verify(testing=True))
                 try:
                     _assert(data, new_data)
-                except:
+                except Exception:
                     print('OLD %d bytes vs. NEW %d bytes: \n%s\n' % (
                         len(data), len(new_data), new_data[-100:]))
                     raise

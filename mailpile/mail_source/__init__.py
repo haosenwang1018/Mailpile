@@ -554,7 +554,7 @@ class BaseMailSource(threading.Thread):
                 self._save_config()
 
             return len(adding)
-        except:
+        except Exception:
             if config.sys.debug:
                 self.session.ui.debug('%s' % traceback.format_exc())
             raise
@@ -834,7 +834,7 @@ class BaseMailSource(threading.Thread):
                         progress['deleting'] = '%d/%d' % (i+1, cutoff)
                         src.remove(key)
                     src.flush()
-                except:
+                except Exception:
                     # Just ignore errors for now, we'll try again later.
                     if 'sources' in config.sys.debug:
                         session.ui.debug(traceback.format_exc())
@@ -917,7 +917,7 @@ class BaseMailSource(threading.Thread):
             if 'sources' in config.sys.debug:
                 session.ui.debug(traceback.format_exc())
             progress['ioerror'] = True
-        except:
+        except Exception:
             if 'sources' in config.sys.debug:
                 session.ui.debug(traceback.format_exc())
             progress['raised'] = True
@@ -1101,7 +1101,7 @@ class BaseMailSource(threading.Thread):
                     self._check_keepalive()
                 elif self._last_rescan_completed:
                     self._check_keepalive()
-            except:
+            except Exception:
                 self.event.data['traceback'] = traceback.format_exc()
                 self.session.ui.debug(self.event.data['traceback'])
                 self._log_status(_('Internal error!  Sleeping...'))

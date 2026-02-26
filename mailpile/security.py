@@ -753,7 +753,7 @@ if __name__ != "__main__":
         def add_tls_context(unused_org_wrap, sock, *args, **kwargs):
             try:
                 return tls_new_context().wrap_socket(sock, *args, **kwargs)
-            except:
+            except Exception:
                 raise
         ssl.wrap_socket = monkey_patch(ssl.wrap_socket, add_tls_context)
     else:

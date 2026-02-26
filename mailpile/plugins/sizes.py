@@ -81,7 +81,7 @@ def search(config, idx, term, hits):
         for t in terms:
             rt.extend(hits(t))
         return rt
-    except:
+    except Exception:
         raise ValueError('Invalid size: %s' % term)
 
 

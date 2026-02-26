@@ -42,7 +42,7 @@ def IsMailbox(fn, config):
                 return (True, mbox_cls)
         except KeyboardInterrupt:
             raise
-        except:
+        except Exception:
             pass
     return False
 
@@ -54,7 +54,7 @@ def OpenMailbox(fn, config, create=False):
                 *mbox_cls.parse_path(config, fn, create=create, allow_empty=True))
         except KeyboardInterrupt:
             raise
-        except:
+        except Exception:
             pass
     raise ValueError('Not a mailbox: %s' % fn)
 

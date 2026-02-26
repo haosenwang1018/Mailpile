@@ -57,7 +57,7 @@ class Cache(object):
                 else:
                     raise
             cls.chunk_stream(source.read, writer, **kwargs)
-        except:
+        except Exception:
             logging.exception("Failed to fetch URL {}".format(url))
             raise
 

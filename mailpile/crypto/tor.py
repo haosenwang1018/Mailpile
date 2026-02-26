@@ -131,7 +131,7 @@ class Tor(threading.Thread):
         for cb in (self.callbacks or []):
             try:
                 cb(self)
-            except:
+            except Exception:
                 self._log_line('Callback %s failed: %s'
                                % (cb, traceback.format_exc()),
                                notify=True)
@@ -139,7 +139,7 @@ class Tor(threading.Thread):
         # Finally, just wait until our child process terminates.
         try:
             self.tor_process.wait()
-        except:
+        except Exception:
             pass
         finally:
             self.event.flags = Event.COMPLETE
@@ -158,7 +158,7 @@ class Tor(threading.Thread):
             match = filter(None, map(expr.match, hasher.stdout))[0]
             passhash = match.group(1)
             return passhash
-        except:
+        except Exception:
             return None
 
     def _log_line(self, line, notify=False):
@@ -211,14 +211,14 @@ class Tor(threading.Thread):
                 for onion in self.hidden_services:
                     try:
                         t.tor_controller.remove_ephemeral_hidden_service(onion)
-                    except:
+                    except Exception:
                         pass
 
                 with self.lock:
                     self.tor_process.kill()
                 if wait:
                     self.tor_process.wait()
-            except:
+            except Exception:
                 pass
             Tor._instance = None
 

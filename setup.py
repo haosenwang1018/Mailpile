@@ -57,7 +57,7 @@ pbr.git._find_git_files = _find_git_files
 ## Cleanup ###################################################################
 try:
     assert(0 == subprocess.call(['make', 'clean'], cwd=here))
-except:
+except Exception:
     print("Faild to run 'make clean'. Bailing out.")
     exit(1)
 
@@ -68,7 +68,7 @@ class Builder(build_py):
     def run(self):
         try:
             assert(0 == subprocess.call(['make', 'bdist-prep'], cwd=here))
-        except:
+        except Exception:
             print("Error building package. Try running 'make'.")
             exit(1)
         else:

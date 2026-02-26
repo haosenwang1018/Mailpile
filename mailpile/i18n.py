@@ -30,7 +30,7 @@ def _fmt_safe(translation, original):
             # This just means we gave the wrong argument or the wrong
             # number of arguments - so the format string itself is OK.
             FORMAT_CHECKED[translation] = translation
-        except:
+        except Exception:
             FORMAT_CHECKED[translation] = original
     else:
         FORMAT_CHECKED[translation] = translation

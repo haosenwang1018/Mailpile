@@ -705,7 +705,7 @@ def handle_cgi_post():
         rv = launch_mailpile(app_args, parsed_args)
 
         time.sleep(5)
-    except:
+    except Exception:
         parsed_args = app_args.parse_args(['--launch'])
         settings = get_os_settings(parsed_args)
         print('Location: %s/?error=yes' % settings['webroot'])

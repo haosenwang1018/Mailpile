@@ -118,7 +118,7 @@ class ContentTxf(EmailTransform):
                 try:
                     from_name = key["uids"][0]["name"]
                     filename = _('Encryption key for %s') % from_name
-                except:
+                except Exception:
                     filename = _('My encryption key')
 
                 if self.config.prefs.gpg_html_wrap:

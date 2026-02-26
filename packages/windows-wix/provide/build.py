@@ -139,7 +139,7 @@ class Build(object):
             for action in self._cleanup:
                 try:
                     action()
-                except:
+                except Exception:
                     self.log().exception("Error during cleanup!")
 
         def config(self, keyword):
@@ -243,7 +243,7 @@ class Build(object):
             if value is not None:
                 try:
                     value = json.loads(value)
-                except:
+                except Exception:
                     pass
 
                 config[key] = value

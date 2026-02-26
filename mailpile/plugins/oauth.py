@@ -192,7 +192,7 @@ class OAuth2(TestableWebbable):
                 session.ui.debug("Refreshed OAuth2 token for %s" % tok_id)
 
             return tok_info
-        except:
+        except Exception:
             if 'oauth' in session.config.sys.debug:
                 session.ui.debug(traceback.format_exc())
                 session.ui.debug('Failed: POST %s, data=%s' % (

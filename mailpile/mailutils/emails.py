@@ -371,7 +371,7 @@ class Email(object):
                         name = ' '.join(name)
                         try:
                             part[0:0] = [(name.encode('us-ascii'), 'us-ascii')]
-                        except:
+                        except Exception:
                             part[0:0] = [(name, 'utf-8')]
                         addrs.append(email.header.make_header(part).encode())
                 hdr_value = ', '.join(addrs)
@@ -719,7 +719,7 @@ class Email(object):
                     att = self._make_attachment(newmsg[hdr], outmsg)
                     outmsg.attach(att)
                     del att['MIME-Version']
-                except:
+                except Exception:
                     pass  # FIXME: Warn user that failed...
 
         # Save result back to mailbox
@@ -1185,7 +1185,7 @@ class Email(object):
                 if (mimetype == "application/octet-stream"
                         and part.cryptedcontainer is True):
                     continue
-            except:
+            except Exception:
                 pass
 
             count += 1

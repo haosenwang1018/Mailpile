@@ -512,7 +512,7 @@ class OldPostingList(object):
                     return len(output)
                 elif os.path.exists(outfile):
                     os.remove(outfile)
-            except:
+            except Exception:
                 self.session.ui.warning('%s=>%s' % (outfile, sys.exc_info(),))
             return 0
 
@@ -632,7 +632,7 @@ class GlobalPostingList(OldPostingList):
                 if hits:
                     max_idx = max(max_idx, max(int(id, 36) for id in hits))
             return max_idx
-        except:
+        except Exception:
             return 0
 
     @classmethod
@@ -641,7 +641,7 @@ class GlobalPostingList(OldPostingList):
             return
         try:
             msg_idx_pos = max(int(id, 36) for id in msg_mids)
-        except:
+        except Exception:
             return
 
         global GLOBAL_GPL

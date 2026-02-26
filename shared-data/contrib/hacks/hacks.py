@@ -123,7 +123,7 @@ class ViewMetadata(Hacks):
         if body[:1] == '{' and body[-1:] == '}':
             try:
                 body_info = json.loads(body)
-            except:
+            except Exception:
                 body_info = body
         else:
             body_info = {'snippet': body}
@@ -190,7 +190,7 @@ class EditMetadata(ViewMetadata):
 
             return self._explain(i)
 
-        except:
+        except Exception:
             idx.INDEX[i] = orig
             raise
 
@@ -311,7 +311,7 @@ class Http(Hacks):
                 'headers': hdrs.splitlines(),
                 'data': data
             })
-        except:
+        except Exception:
             self._ignore_exception()
             return self._error('%s %s' % (method, url))
 
@@ -351,7 +351,7 @@ class CheckMailbox(Hacks):
                 try:
                     remote = config.open_mailbox(session, mbx_id,
                                                  prefer_local=False)
-                except:
+                except Exception:
                     remote = None
 
                 def _mark_progress(what, counts):
@@ -512,7 +512,7 @@ class CheckMailbox(Hacks):
                 mbx.update_toc()
                 errors[mbx_id] = ('Interrupted', '')
                 break
-            except:
+            except Exception:
                 errors[mbx_id] = ('Failed', traceback.format_exc())
 
             mbx.update_toc()

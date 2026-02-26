@@ -1205,7 +1205,7 @@ class SetupTestRoute(TestableWebbable):
             error_info = {'error': e.message,
                           'sendmail_error': True}
             error_info.update(e.error_info)
-        except:
+        except Exception:
             import traceback
             traceback.print_exc()
 

@@ -91,7 +91,7 @@ class hintsCommand(Command):
         if TIMESTAMPS is None:
             try:
                 TIMESTAMPS = self.session.config.load_pickle('hints.dat')
-            except:
+            except Exception:
                 TIMESTAMPS = {'initial': self._today()}
                 self.save_timestamps()
         return TIMESTAMPS

@@ -168,7 +168,7 @@ class Cached(Command):
             self.session.copy(rv.session)
             rv.session.ui.render_mode = self.session.ui.render_mode
             return rv
-        except:
+        except Exception:
             self._starting()
             self._error(self.FAILURE % {'name': self.name,
                                         'args': ' '.join(self.args)})

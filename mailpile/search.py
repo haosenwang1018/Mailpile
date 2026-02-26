@@ -304,7 +304,7 @@ class MailIndex(BaseIndex):
 
             if session:
                 session.ui.mark(_("Saved metadata index changes"))
-        except:
+        except Exception:
             # Failed, roll back...
             self.MODIFIED |= mods
             self.EMAILS_SAVED = old_emails_saved
@@ -349,7 +349,7 @@ class MailIndex(BaseIndex):
             self._saved_lines = email_counter + index_counter
             if session:
                 session.ui.mark(_("Saved metadata index"))
-        except:
+        except Exception:
             # Failed, roll back...
             with self._lock:
                 self.MODIFIED |= old_mods
@@ -1269,7 +1269,7 @@ class MailIndex(BaseIndex):
                         textpart = extract_text_from_html(
                             payload[0],
                             url_callback=lambda u, t: urls.append((u, t)))
-                    except:
+                    except Exception:
                         session.ui.warning(_('=%s/%s has bogus HTML.'
                                              ) % (msg_mid, msg_id))
                         textpart = payload[0]
@@ -1309,7 +1309,7 @@ class MailIndex(BaseIndex):
                             size = image_size(pdata, pure_python=True)
                             if size is not None:
                                 pmore = '%dx%d' % size
-                    except:
+                    except Exception:
                         traceback.print_exc()
                         pass
 
@@ -1331,7 +1331,7 @@ class MailIndex(BaseIndex):
                     try:
                         keywords.extend(kwe(self, msg, ctype, textpart,
                                             body_info=body_info))
-                    except:
+                    except Exception:
                         if session.config.sys.debug:
                             traceback.print_exc()
 
@@ -1345,7 +1345,7 @@ class MailIndex(BaseIndex):
                     keywords.extend(extract(self, msg, ctype, att, part,
                                             lambda: _loader(part),
                                             body_info=body_info))
-                except:
+                except Exception:
                     if session.config.sys.debug:
                         traceback.print_exc()
 
@@ -1399,7 +1399,7 @@ class MailIndex(BaseIndex):
                         try:
                             keywords.extend(kwe(self, msg, 'text/plain', text,
                                                 body_info=body_info))
-                        except:
+                        except Exception:
                             if session.config.sys.debug:
                                 traceback.print_exc()
 
@@ -1485,7 +1485,7 @@ class MailIndex(BaseIndex):
             try:
                 keywords.extend(extract(self, msg_mid, msg, msg_size, msg_ts,
                                         body_info=body_info))
-            except:
+            except Exception:
                 if session.config.sys.debug:
                     traceback.print_exc()
 
@@ -1769,7 +1769,7 @@ class MailIndex(BaseIndex):
                 [u'mail:all', u'%s:in' % self.config.tags[tag_id].slug] +
                 [u'%s:msg' % e_idx for e_idx in added] +
                 [u'%s:thread' % int(mid, 36) for mid in threads])
-        except:
+        except Exception:
             pass
         return added
 
@@ -1831,7 +1831,7 @@ class MailIndex(BaseIndex):
                 [u'%s:in' % self.config.tags[tag_id].slug] +
                 [u'%s:msg' % e_idx for e_idx in removed] +
                 [u'%s:thread' % int(mid, 36) for mid in threads])
-        except:
+        except Exception:
             pass
         return removed
 
@@ -2092,7 +2092,7 @@ class MailIndex(BaseIndex):
                 if not did_sort:
                     session.ui.warning(_('Unknown sort order: %s') % how)
                     return False
-        except:
+        except Exception:
             if session.config.sys.debug:
                 traceback.print_exc()
             session.ui.warning(_('Sort failed, sorting badly. Partial index?'))

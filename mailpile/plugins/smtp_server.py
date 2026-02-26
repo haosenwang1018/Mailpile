@@ -171,7 +171,7 @@ class SMTPServer(smtpd.SMTPServer):
             idx.remove_tag(session, blank_tid, msg_idxs=[e.msg_idx_pos],
                            conversation=False)
             return None
-        except:
+        except Exception:
             traceback.print_exc()
             return '400 Oops wtf'
 

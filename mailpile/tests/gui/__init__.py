@@ -94,7 +94,7 @@ class SeleniumScreenshotOnExceptionAspecter(type):
             """
             try:
                 results = method(*args, **kw)
-            except:
+            except Exception:
                 test_self = args[0]
                 filename = '%s_screenshot.png' % method.__name__
                 test_self.take_screenshot(filename)

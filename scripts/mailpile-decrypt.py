@@ -33,7 +33,7 @@ infiles = outfiles = []
 try:
     infiles = sys.argv[1:-1]
     outpath = sys.argv[-1]
-except:
+except Exception:
     pass
 if ((not infiles or not outpath) or
         (os.path.exists(outpath) and not os.path.isdir(outpath)) or
@@ -55,7 +55,7 @@ for tries in range(1, 4):
         VerifyAndStorePassphrase(
             config, passphrase=session.ui.get_password(_('Your password: ')))
         break
-    except:
+    except Exception:
         if tries < 3:
             sys.stderr.write('Incorrect, try again?')
         fails = tries
@@ -76,7 +76,7 @@ for in_fn in infiles:
     else:
         try:
             in_fd = open(in_fn, 'rb')
-        except:
+        except Exception:
             sys.stderr.write('SKIPPED, open failed: %s\n' % in_fn)
  
         with open(out_fn, 'wb') as out_fd:

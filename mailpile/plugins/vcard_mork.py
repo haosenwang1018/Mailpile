@@ -25,7 +25,7 @@ def hexcmp(x, y):
             return 1
         return 0
 
-    except:
+    except Exception:
         return cmp(x, y)
 
 

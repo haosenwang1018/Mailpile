@@ -315,7 +315,7 @@ fail in unexpected ways. If it breaks you get to keep both pieces!
     except KeyboardInterrupt:
         pass
 
-    except:
+    except Exception:
         traceback.print_exc()
 
     finally:

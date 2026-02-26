@@ -200,7 +200,7 @@ class MailpileState(object):
                 self.pub_config.sys.http_host,
                 self.pub_config.sys.http_port,
                 self.pub_config.sys.http_path)
-        except:
+        except Exception:
             import traceback
             sys.stderr.write(traceback.format_exc())
 

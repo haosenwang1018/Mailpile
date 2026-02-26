@@ -77,7 +77,7 @@ class Util(object):
             try:
                 os.chmod(path, stat.S_IWUSR | stat.S_IRUSR)
                 func(path)
-            except:
+            except Exception:
                 logger.error("Unable perform action {}: {} {}".format(path, func, path),
                          exc_info=exc_info)
                 
@@ -86,7 +86,7 @@ class Util(object):
         else:
             try:
                 os.unlink(path)
-            except:
+            except Exception:
                 log_error('os.unlink', path, sys.exc_info())
 
     @classmethod

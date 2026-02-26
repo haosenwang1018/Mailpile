@@ -509,7 +509,7 @@ class HttpRequestHandler(SimpleXMLRPCRequestHandler):
             self.send_full_response(_('Access Denied'),
                                     code=403, mimetype='text/plain')
             return None
-        except:
+        except Exception:
             e = traceback.format_exc()
             session.ui.debug(e)
             if not session.config.sys.debug:
@@ -637,7 +637,7 @@ class HttpWorker(threading.Thread):
                 return
             except socket.error:
                 pass
-            except:
+            except Exception:
                 time.sleep(1)
                 if self.httpd:
                     traceback.print_exc()

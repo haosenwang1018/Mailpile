@@ -100,7 +100,7 @@ def bind(build):
                     try:
                         make_portable_gpg()
                         result = ''
-                    except:
+                    except Exception:
                         result = traceback.format_exc()
                 else:
                     result = ellevate_and_wait( sock, 14 )

@@ -332,7 +332,7 @@ class SearchResults(dict):
             if fd:
                 try:
                     fd.read(10240)
-                except:
+                except Exception:
                     pf = _("Failed to read message {mail_key}, {mail_desc}.")
                     info['mail_desc'] = _('unknown error')
             elif mbox is not None:
@@ -1096,7 +1096,7 @@ class View(Search):
             except UnicodeDecodeError:
                 try:
                     return self['source'].decode('iso-8859-1')
-                except:
+                except Exception:
                     return '(MAILPILE FAILED TO DECODE MESSAGE)'
 
         def as_text(self, *args, **kwargs):

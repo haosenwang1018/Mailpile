@@ -368,7 +368,7 @@ try:
             sys.stderr.write("\nTests passed, woot!\n")
         else:
             say("Tests passed, woot!")
-except:
+except Exception:
     sys.stderr.write("\nTests FAILED!\n")
     print()
     traceback.print_exc()

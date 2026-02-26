@@ -1321,7 +1321,7 @@ class VCardStore(dict):
                 except ValueError:
                     if fn.startswith('tmp'):
                         safe_remove(os.path.join(self.vcard_dir, fn))
-                except:
+                except Exception:
                     if session:
                         if 'vcard' in self.config.sys.debug:
                             import traceback

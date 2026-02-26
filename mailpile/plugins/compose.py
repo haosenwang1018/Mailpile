@@ -760,7 +760,7 @@ class Attach(CompositionCommand):
                 raise
             except NotEditableError:
                 err(_('Read-only message: %s') % subject)
-            except:
+            except Exception:
                 err(_('Error attaching to %s') % subject)
                 self._ignore_exception()
 
@@ -826,7 +826,7 @@ class UnAttach(CompositionCommand):
                 raise
             except NotEditableError:
                 err(_('Read-only message: %s') % subject)
-            except:
+            except Exception:
                 err(_('Error removing from %s') % subject)
                 self._ignore_exception()
 
@@ -949,7 +949,7 @@ class Sendit(CompositionCommand):
                 self._ignore_exception()
 
             # FIXME: Also fatal, when the SMTP server REJECTS the mail
-            except:
+            except Exception:
                 # We want to try that again!
                 to = email.get_msg(pgpmime=False).get('x-mp-internal-rcpts',
                                                       '').split(',')[0]

@@ -227,7 +227,7 @@ class Migrate(Command):
                     cnt += 1
                 else:
                     err += 1
-            except:
+            except Exception:
                 self._ignore_exception()
                 err += 1
 

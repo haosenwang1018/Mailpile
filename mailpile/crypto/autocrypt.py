@@ -304,7 +304,7 @@ def UNUSED_get_minimal_PGP_key(keydata,
 
     try:
         packet = next(packet_iter)
-    except:
+    except Exception:
         packet = None
 
     while packet:
@@ -404,7 +404,7 @@ def UNUSED_get_minimal_PGP_key(keydata,
 
         try:
             packet = next(packet_iter)
-        except:
+        except Exception:
             packet = None
 
     if not(pri_key and u_id and u_id_sig and s_key and s_key_sig):

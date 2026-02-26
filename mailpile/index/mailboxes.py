@@ -44,7 +44,7 @@ class MailboxIndex(BaseIndex):
                 if ptr not in self.ptrset:
                     self.idxmap.append(ptr)
             self.ptrset = set(mailbox_ptrs)
-        except:
+        except Exception:
             traceback.print_exc()
 
     def search(self, session, terms, context=None):

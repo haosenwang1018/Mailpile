@@ -31,7 +31,7 @@ class MailpileMailbox(mailbox.mbox):
                 return (fn, )
             if (allow_empty or create) and not firstline:
                 return (fn, )
-        except:
+        except Exception:
             if create and os.path.exists(fn):
                 return (fn, )
         raise ValueError('Not an mbox: %s' % fn)

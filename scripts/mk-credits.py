@@ -48,7 +48,7 @@ for lang in os.listdir('shared-data/locale'):
                         tr[1].append(name)
                 elif line.startswith('"Language-Team: '):
                     tr[0] = line.split(': ')[1].split(' (')[0]   
-    except:
+    except Exception:
         pass
 
 code = 'shared-data/default-theme/html/page/release-notes/credits-code.html'

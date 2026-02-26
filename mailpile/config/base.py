@@ -540,7 +540,7 @@ class ConfigList(RuledContainer(list)):
         try:
             self[len(self) - 1] = value
             return b36(len(self) - 1).lower()
-        except:
+        except Exception:
             self[len(self) - 1:] = []
             raise
 

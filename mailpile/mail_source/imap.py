@@ -218,7 +218,7 @@ class SharedImapConn(threading.Thread):
                 if 'imap' in self.session.config.sys.debug:
                     self.session.ui.debug('%s' % traceback.format_exc())
                 raise IMAP_IOError('Error: %s(%s %s)' % (method, args, kwargs))
-            except:
+            except Exception:
                 # Default is no-op, just re-raise the exception. This includes
                 # the assertions above; they're logic errors we don't want to
                 # suppress.
@@ -367,7 +367,7 @@ class SharedImapConn(threading.Thread):
                 if self._conn:
                     with self as raw_conn:
                         raw_conn.noop()
-        except:
+        except Exception:
             if 'imap' in self.session.config.sys.debug:
                 self.session.ui.debug('%s' % traceback.format_exc())
         finally:
@@ -1047,7 +1047,7 @@ class ImapMailSource(BaseMailSource):
     def _decode_path(self, path):
         try:
             return path.decode('imap4-utf-7')
-        except:
+        except Exception:
             return path
 
     def _mailbox_path(self, mbx_path):
@@ -1099,7 +1099,7 @@ class ImapMailSource(BaseMailSource):
                 mbx = self.take_over_mailbox(idx)
 
             return len(discovered)
-        except:
+        except Exception:
             if config.sys.debug:
                 self.session.ui.debug('%s' % traceback.format_exc())
             raise
